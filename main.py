@@ -4,24 +4,25 @@ class BankAccount:
         self.__account_holder = account_holder
 
     def deposit(self, amount):
-        self.__validate_amount(amount)
-
-        self.__balance += amount
-        return self.__balance
-
-    def withdraw(self, amount):
-        self.__balance -= amount
-        
-        self.__validate_amount(self.__balance)
-
-        if self.__balance == True:
-            print("ERROR: INSUFFICIENT FUNDS.")
+        result = self.__validate_amount(amount)
+        if result == True:
             self.__balance += amount
+            return self.__balance
         else:
-            pass
-
-        return self.__balance
-
+            print("Error: PLEASE DEPOSIT MORE THAN $0")
+    
+    def withdraw(self, amount):
+        result = self.__validate_amount(amount)
+        
+        if result == True:
+            if 0 < self.__balance >= amount:
+                self.__balance -= amount
+                return self.__balance
+            else:
+                print("ERROR: INSUFFICIENT FUNDS TO WITHDRAW.")
+        else:
+            print("ERROR: PLEASE WITHDRAW MORE THAN $0.")
+        
     def get_balance(self):
         return self.__balance
     
@@ -33,26 +34,3 @@ class BankAccount:
             return True
         else:
             return False
-
-
-# chase = BankAccount("Chase")
-
-# print(chase.__balance)
-
-
-account = BankAccount("Alice")
-print(account.get_balance())  # 0
-
-account.deposit(100)
-print(account.get_balance())  # 100
-
-account.withdraw(30)
-print(account.get_balance())  # 70
-
-account.withdraw(100)  # Should print error (insufficient funds)
-print(account.get_balance())  # Still 70
-
-print(account.get_account_holder())
-
-# # This should cause an error:
-# print(account.__balance)  # Can't access private property!
